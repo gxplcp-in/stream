@@ -3,30 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Studio — Video Link Generator</title>
-<meta name="description" content="A minimal open-source video player and GitHub Release link generator.">
+<title>Direct Video Links</title>
+<meta name="description" content="Direct video file links from GitHub Pages and GitHub Releases.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAFAFA">
-
-<!-- Link preview tags. Chat crawlers read only this static HTML; they do not run JavaScript. -->
-<meta property="og:type" content="video.other">
-<meta property="og:title" content="Watch Video">
-<meta property="og:description" content="Stream this video in a clean, distraction-free player.">
-<meta property="og:site_name" content="Studio Player">
-<meta name="twitter:card" content="summary">
-
 <script>
-/* Apply theme before first paint */
 (function () {
   var t = null;
   try { t = localStorage.getItem('studio-theme'); } catch (e) {}
   if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', t);
-  if (new URLSearchParams(location.search).has('v')) document.documentElement.classList.add('is-player');
-  if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
 })();
 </script>
-
 <style>
 :root{
   --bg:#FAFAFA; --surface:#FFFFFF; --line:rgba(0,0,0,.08); --line-strong:rgba(0,0,0,.2);
@@ -95,46 +83,14 @@ select{cursor:pointer;text-overflow:ellipsis}
 .actions{display:flex;gap:6px}
 .empty{padding:24px;text-align:center;color:var(--muted);font:12px/1.6 var(--mono)}
 
-/* Player */
-.is-player #studio,html:not(.is-player) #player{display:none}
-.is-embedded header{display:none}
-#player{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 16px}
-.is-embedded #player{min-height:100vh;padding:8px;justify-content:flex-start}
-.stage-wrap{width:100%;max-width:min(1200px,calc((100vh - 270px) * 16 / 9));min-width:min(100%,320px)}
-#title{font:13px/1.4 var(--mono);color:var(--muted);margin-bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.is-embedded .stage-wrap{max-width:100%}
-.is-embedded #title,.is-embedded .links{display:none}
-.cinema{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.screen{position:relative;background:#000;aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center}
-video{width:100%;height:100%;object-fit:contain;display:block;background:#000;cursor:pointer}
-video::-webkit-media-controls{display:none!important}
-.big,.big:hover{position:absolute;color:#F5F5F7;background:rgba(5,5,5,.72);border-color:rgba(255,255,255,.22);height:44px;padding:0 28px}
-.overlay-msg{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:20px;background:#050505;color:#F5F5F7;font:12px/1.6 var(--mono)}
-.overlay-msg a{color:#F5F5F7}
-.buffer{position:absolute;top:12px;left:12px;font:11px/1 var(--mono);color:#F5F5F7;background:rgba(5,5,5,.7);padding:7px 10px;border-radius:5px;pointer-events:none;animation:pulse 1.2s ease-in-out infinite}
-.controls{padding:8px 12px 12px;background:var(--surface)}
-.timeline{display:flex;align-items:center;gap:12px;font:12px/1 var(--mono);color:var(--muted);margin-bottom:8px}
-input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:24px;cursor:pointer;--p:0%}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--text) var(--p),var(--line-strong) var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:14px;margin-top:-6px;background:var(--text);border:0;border-radius:1px}
-input[type=range]::-moz-range-track{height:2px;background:var(--line-strong)}
-input[type=range]::-moz-range-progress{height:2px;background:var(--text)}
-input[type=range]::-moz-range-thumb{width:3px;height:14px;background:var(--text);border:0;border-radius:1px}
-#seek{flex:1;min-width:0}
-#volume{width:80px}
-.buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
-.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#play,#mute{min-width:72px}
-.speeds button{padding:0 9px}
-.speeds button[aria-pressed="true"]{background:var(--text);color:var(--invert);border-color:var(--text)}
-.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-
-.cinema:fullscreen{border:0;border-radius:0;background:#000;display:flex;flex-direction:column}
-.cinema:fullscreen .screen{flex:1;min-height:0;aspect-ratio:auto}
-.cinema:fullscreen .controls{position:absolute;left:0;right:0;bottom:0;transition:opacity .4s var(--ease)}
-.cinema:fullscreen.idle{cursor:none}
-.cinema:fullscreen.idle .controls{opacity:0;pointer-events:none}
-
+textarea{display:block;width:100%;resize:vertical;min-height:76px;font:12px/1.6 var(--mono);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.block{margin-bottom:16px}
+.block .url{color:var(--text);font-size:13px}
+.kind{display:block;font:11px/1.4 var(--mono);color:var(--muted);margin-top:4px}
+.player{margin-top:12px}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:8px}
+@media (max-width:640px){main{padding:32px 14px 64px}.card{padding:18px}.item{grid-template-columns:28px minmax(0,1fr) auto;row-gap:8px}.size{grid-column:3}.actions{grid-column:2 / -1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--text);color:var(--invert);font:12px/1.4 var(--mono);padding:11px 16px;border-radius:6px;max-width:calc(100vw - 32px);text-align:center;z-index:10;transition:opacity .35s var(--ease),transform .35s var(--ease)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -152,510 +108,324 @@ input[type=range]::-moz-range-thumb{width:3px;height:14px;background:var(--text)
 </style>
 </head>
 <body>
-
 <header>
-  <a class="brand" id="home" href="./">Studio</a>
-  <button id="theme" type="button">Dark</button>
+  <a class="brand" href="./">Direct Links</a>
+  <button id="theme" type="button">Dark Mode</button>
 </header>
-
-<!-- MODE B: GENERATOR -->
-<main id="studio">
+<main>
   <div class="intro">
-    <h1>Video links, without the clutter.</h1>
-    <p>Turn video files into clean player links.</p>
+    <h1>Video in. Direct link out.</h1>
+    <p>Raw file URLs, with no player page in between.</p>
   </div>
 
-  <div class="notice" id="localNotice" hidden>This page is open from a local file, so generated links work only on this device. Host index.html (for example on GitHub Pages) to get shareable links.</div>
-
-  <section class="card" aria-labelledby="h-batch">
-    <h2 id="h-batch">Library</h2>
-    <p class="hint">Videos from the releases of <a href="https://github.com/gxpIcp-in/stream/releases" target="_blank" rel="noopener">gxpIcp-in/stream</a>.</p>
-    <div class="toolbar">
-      <input type="text" id="search" placeholder="Search file names" aria-label="Search file names" autocomplete="off">
-      <button type="button" id="refresh">Refresh</button>
-      <button type="button" class="primary" id="copyAll" disabled>Copy All Links</button>
-    </div>
-    <div class="count" id="count" role="status"></div>
-    <div class="status" id="repoStatus" role="alert"></div>
-    <ul class="list" id="list" hidden></ul>
-  </section>
-  <section class="card" aria-labelledby="h-single">
-    <h2 id="h-single">Single link</h2>
-    <p class="hint">Paste a direct .mp4, .webm, .mov or .mkv URL.</p>
-    <form id="singleForm" novalidate>
-      <label class="field" for="rawUrl">Video URL</label>
+  <section class="card">
+    <h2>Convert a link</h2>
+    <p class="hint">Paste a release asset link, a GitHub file (blob) link, or any direct video URL.</p>
+    <form id="convert" novalidate>
+      <label class="field" for="raw">Video link</label>
       <div class="row">
-        <input type="url" id="rawUrl" placeholder="https://.../video.mp4" autocomplete="off" spellcheck="false">
-        <button class="primary" type="submit">Generate</button>
+        <input type="url" id="raw" autocomplete="off" spellcheck="false" placeholder="https://github.com/.../video.mp4">
+        <button type="submit" class="primary">Convert</button>
       </div>
     </form>
-    <div class="status error" id="singleStatus" role="alert"></div>
-    <div class="result" id="singleResult" hidden>
-      <div class="url" id="singleUrl"></div>
-      <div class="row">
-        <button type="button" id="singleCopy">Copy Link</button>
-        <button type="button" id="singlePreview" aria-expanded="false">Preview</button>
+    <div class="status error" id="convertError" role="alert"></div>
+    <div class="result" id="result" hidden>
+      <div class="block">
+        <span class="field kind">Direct link</span>
+        <div class="url" id="direct"></div>
+        <p class="hint" id="note"></p>
+        <button type="button" class="primary" id="copyDirect">Copy Direct Link</button>
       </div>
-      <div class="preview" id="previewBox" hidden></div>
+      <div class="block">
+        <label class="field" for="embed">HTML embed code</label>
+        <textarea id="embed" readonly></textarea>
+      </div>
+      <div class="row">
+        <button type="button" id="copyEmbed">Copy Embed Code</button>
+        <button type="button" id="preview" aria-expanded="false">Live Test Preview</button>
+      </div>
+      <div class="player" id="player"></div>
     </div>
   </section>
 
+  <section class="card">
+    <h2>Library</h2>
+    <p class="hint">Videos committed to the repository (Pages) and attached to its releases (Release).</p>
+    <form id="repoForm" novalidate>
+      <label class="field" for="repo">Repository</label>
+      <div class="row">
+        <input type="text" id="repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo">
+        <button type="submit" id="load">Save &amp; Refresh</button>
+      </div>
+    </form>
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="Search file names" aria-label="Search file names" autocomplete="off">
+      <button type="button" id="copyAll" disabled>Copy All Links</button>
+    </div>
+    <div class="count" id="count" role="status"></div>
+    <div class="status error" id="listError" role="alert"></div>
+    <ul class="list" id="list" hidden></ul>
+  </section>
 </main>
-
-<!-- MODE A: PLAYER -->
-<section id="player" aria-label="Video player">
-  <div class="stage-wrap">
-    <div id="title"></div>
-    <div class="cinema" id="cinema">
-      <div class="screen">
-        <video id="video" playsinline preload="metadata"></video>
-        <button type="button" class="big" id="bigPlay">Play</button>
-        <div class="buffer" id="buffer" hidden>Buffering</div>
-        <div class="overlay-msg" id="videoError" role="alert" hidden>
-          <span id="errorText"></span>
-          <a id="errorLink" target="_blank" rel="noopener noreferrer" hidden>Open the file directly</a>
-        </div>
-      </div>
-      <div class="controls" id="controls">
-        <div class="timeline">
-          <span id="current">0:00</span>
-          <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek">
-          <span id="duration">0:00</span>
-        </div>
-        <div class="buttons">
-          <div class="group">
-            <button type="button" id="play">Play</button>
-            <button type="button" id="back">-10s</button>
-            <button type="button" id="fwd">+10s</button>
-            <button type="button" id="mute">Mute</button>
-            <input type="range" id="volume" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-          </div>
-          <div class="group speeds" role="group" aria-label="Playback speed">
-            <button type="button" data-speed="0.5">0.5x</button>
-            <button type="button" data-speed="1">1x</button>
-            <button type="button" data-speed="1.25">1.25x</button>
-            <button type="button" data-speed="1.5">1.5x</button>
-            <button type="button" data-speed="2">2x</button>
-          </div>
-          <div class="group">
-            <button type="button" id="pip">PiP</button>
-            <button type="button" id="full">Full Screen</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="links">
-      <button type="button" id="copyPage">Copy Play Link</button>
-    </div>
-  </div>
-</section>
-
 <div id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function () {
 'use strict';
-
 var $ = function (id) { return document.getElementById(id); };
-var root = document.documentElement;
+var VIDEO = /\.(mp4|webm|mov)$/i;
 var store = {
   get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  drop: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-var BASE = location.href.split('#')[0].split('?')[0];
-var VIDEO_EXT = /\.(mp4|webm|mov|mkv)$/i;
-var REPO = 'gxpIcp-in/stream';
-/* Remove any token saved by an earlier version of this page */
-try { localStorage.removeItem('studio-github'); } catch (e) {}
+store.drop('studio-github'); /* token saved by an earlier version */
 
-/* ---------- Theme ---------- */
 function setTheme(t) {
-  root.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-theme', t);
   $('theme').textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
   document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#050505' : '#FAFAFA';
 }
-setTheme(root.getAttribute('data-theme'));
-$('theme').addEventListener('click', function () {
-  var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+setTheme(document.documentElement.getAttribute('data-theme'));
+$('theme').onclick = function () {
+  var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   store.set('studio-theme', t);
   setTheme(t);
-});
-var mq = matchMedia('(prefers-color-scheme: dark)');
-if (mq.addEventListener) mq.addEventListener('change', function (e) {
-  if (!store.get('studio-theme')) setTheme(e.matches ? 'dark' : 'light');
-});
-window.addEventListener('storage', function (e) {
-  if (e.key === 'studio-theme' && e.newValue) setTheme(e.newValue);
-});
-$('home').href = BASE;
+};
 
-/* ---------- Helpers ---------- */
-var toastTimer;
+var timer;
 function toast(msg) {
-  var el = $('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
-}
-function legacyCopy(text) {
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-  document.body.appendChild(ta);
-  ta.select();
-  ta.setSelectionRange(0, text.length);
-  var ok = false;
-  try { ok = document.execCommand('copy'); } catch (e) {}
-  ta.remove();
-  return ok;
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(function () { $('toast').classList.remove('show'); }, 2200);
 }
 function copy(text, msg) {
   function fallback() {
-    if (legacyCopy(text)) toast(msg);
-    else window.prompt('Copy this text:', text);
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (ok) toast(msg); else window.prompt('Copy this text:', text);
   }
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
-  } else fallback();
-}
-function parseVideoUrl(value) {
-  try {
-    var u = new URL(value.trim());
-    return (u.protocol === 'https:' || u.protocol === 'http:') ? u : null;
-  } catch (e) { return null; }
-}
-function playerLink(raw) { return BASE + '?v=' + encodeURIComponent(raw); }
-function fileName(u) {
-  var last = u.pathname.split('/').filter(Boolean).pop() || 'Video';
-  try { return decodeURIComponent(last); } catch (e) { return last; }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+  else fallback();
 }
 
-/* ---------- Mode A: Player ---------- */
-function initPlayer(param) {
-  var video = $('video'), cinema = $('cinema'), seek = $('seek'), volume = $('volume');
-  var url = parseVideoUrl(param);
+/* ---------- Repository ---------- */
+function parseRepo(value) {
+  var p = value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').split(/[?#]/)[0].split('/');
+  var owner = p[0] || '', name = (p[1] || '').replace(/\.git$/i, '');
+  return /^[A-Za-z0-9-]+$/.test(owner) && /^[A-Za-z0-9._-]+$/.test(name) && name !== '.' && name !== '..' ? owner + '/' + name : '';
+}
+function detectRepo() {
+  var m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (!m) return '';
+  var first = location.pathname.split('/')[1] || '';
+  return m[1] + '/' + (first && !/\.html?$/i.test(first) ? first : m[1] + '.github.io');
+}
+var repo = store.get('direct-repo') || detectRepo() || 'gxpIcp-in/stream';
+$('repo').value = repo;
 
-  function showError(text) {
-    $('errorText').textContent = text;
-    $('videoError').hidden = false;
-    $('bigPlay').hidden = true;
-    $('buffer').hidden = true;
-  }
-  if (!url) {
-    document.title = 'Invalid link';
-    showError('This link does not contain a valid http or https video address.');
-    Array.prototype.forEach.call(document.querySelectorAll('#controls button,#controls input,.links button'), function (el) { el.disabled = true; });
-    return;
-  }
+function encodePath(path) { return path.split('/').map(encodeURIComponent).join('/'); }
+function pagesUrl(r, path) {
+  var parts = r.split('/'), owner = parts[0].toLowerCase(), name = parts[1];
+  return 'https://' + owner + '.github.io/' + (name.toLowerCase() === owner + '.github.io' ? '' : name + '/') + encodePath(path);
+}
 
-  var name = fileName(url);
-  var title = name.replace(VIDEO_EXT, '').replace(/[._-]+/g, ' ').trim() || 'Video';
-  document.title = title;
-  $('title').textContent = title;
+var NOTES = {
+  pages: 'GitHub Pages link. Served as a video file, so it behaves like a normal direct link. It works once the file is published on your Pages site.',
+  release: 'Release link. It plays in a video tag in most browsers, but GitHub sends it as a download, so chat apps may not show a player and clicking it may save the file.',
+  raw: 'Raw repository link. GitHub does not label it as video, so some apps will not play it.',
+  other: 'Used as given. Check it with the preview.'
+};
 
-  /* Updates for in-browser readers; static crawlers do not see these. */
-  function meta(prop, content) {
-    var m = document.querySelector('meta[property="' + prop + '"]');
-    if (!m) { m = document.createElement('meta'); m.setAttribute('property', prop); document.head.appendChild(m); }
-    m.content = content;
+/* ---------- Converter ---------- */
+function convert(value) {
+  var u;
+  try { u = new URL(value.trim()); } catch (e) { return { error: 'Enter a full link that starts with https://' }; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return { error: 'Only http and https links work.' };
+  var host = u.hostname.toLowerCase(), p = u.pathname.split('/').filter(Boolean);
+  if (!VIDEO.test(u.pathname)) return { error: 'The link must end in .mp4, .webm or .mov. On a release page, copy the address of the file itself.' };
+  if (host === 'github.com' && p[2] === 'releases' && (p[3] === 'download' || p[3] === 'latest')) {
+    u.search = ''; u.hash = '';
+    return { url: u.href, kind: 'release' };
   }
-  var type = /\.webm$/i.test(name) ? 'video/webm' : /\.mov$/i.test(name) ? 'video/quicktime' : /\.mkv$/i.test(name) ? 'video/x-matroska' : 'video/mp4';
-  meta('og:title', title);
-  meta('og:url', location.href);
-  meta('og:video', url.href);
-  meta('og:video:type', type);
-  if (url.protocol === 'https:') meta('og:video:secure_url', url.href);
+  if ((host === 'github.com' && (p[2] === 'blob' || p[2] === 'raw') && p.length > 4) || (host === 'raw.githubusercontent.com' && p.length > 3)) {
+    var owner = p[0], name = p[1];
+    var rest = host === 'github.com' ? p.slice(3) : p.slice(2);
+    if (rest[0] === 'refs' && rest[1] === 'heads') rest = rest.slice(2);
+    var file;
+    try { file = rest.slice(1).map(decodeURIComponent).join('/'); } catch (e) { return { error: 'This link has a broken character in it.' }; }
+    if ((owner + '/' + name).toLowerCase() === repo.toLowerCase()) return { url: pagesUrl(repo, file), kind: 'pages' };
+    return { url: 'https://raw.githubusercontent.com/' + owner + '/' + name + '/' + encodePath(rest[0] + '/' + file), kind: 'raw' };
+  }
+  if (host === 'release-assets.githubusercontent.com' || host === 'objects.githubusercontent.com')
+    return { error: 'This is a temporary GitHub address that expires. Copy the link from the release page instead.' };
+  return { url: u.href, kind: /\.github\.io$/.test(host) ? 'pages' : 'other' };
+}
+var current = '';
+function closePreview() {
+  var v = $('player').querySelector('video');
+  if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+  $('player').textContent = '';
+  $('preview').textContent = 'Live Test Preview';
+  $('preview').setAttribute('aria-expanded', 'false');
+}
+function reset() { closePreview(); $('result').hidden = true; $('convertError').textContent = ''; }
+$('raw').oninput = reset;
+$('convert').onsubmit = function (e) {
+  e.preventDefault();
+  reset();
+  var r = convert($('raw').value);
+  if (r.error) { $('convertError').textContent = r.error; return; }
+  current = r.url;
+  $('direct').textContent = current;
+  $('note').textContent = NOTES[r.kind];
+  $('embed').value = '<video controls playsinline preload="metadata" style="width:100%" src="' + current.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"></video>';
+  $('result').hidden = false;
+};
+$('copyDirect').onclick = function () { copy(current, 'Direct link copied'); };
+$('copyEmbed').onclick = function () { copy($('embed').value, 'Embed code copied'); };
+$('preview').onclick = function () {
+  if ($('player').firstChild) return closePreview();
+  var v = document.createElement('video');
+  v.playsInline = true; v.preload = 'metadata';
+  v.onerror = function () {
+    if (!v.getAttribute('src')) return;
+    $('convertError').textContent = 'This video did not play. It may be unpublished, private, or in a format this browser does not support.';
+  };
+  v.src = current;
+  /* Text button instead of native controls, which draw icons */
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.textContent = 'Play';
+  toggle.style.marginTop = '8px';
+  toggle.onclick = v.onclick = function () {
+    if (v.paused) { var job = v.play(); if (job) job.catch(function () {}); } else v.pause();
+  };
+  v.onplay = v.onpause = function () { toggle.textContent = v.paused ? 'Play' : 'Pause'; };
+  $('player').append(v, toggle);
+  this.textContent = 'Close Preview';
+  this.setAttribute('aria-expanded', 'true');
+};
 
-  video.src = url.href;
-  $('errorLink').href = url.href;
-
-  function fmt(s) {
-    if (!isFinite(s)) return '0:00';
-    s = Math.floor(s);
-    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = ('0' + s % 60).slice(-2);
-    return h ? h + ':' + ('0' + m).slice(-2) + ':' + sec : m + ':' + sec;
-  }
-  function fill(el) {
-    var min = Number(el.min), max = Number(el.max);
-    el.style.setProperty('--p', ((el.value - min) / (max - min) * 100) + '%');
-  }
-  function toggle() {
-    if (!$('videoError').hidden) return;
-    if (video.paused) {
-      var p = video.play();
-      if (p) p.catch(function (e) { if (e.name !== 'AbortError') toast('Playback could not start'); });
-    } else video.pause();
-  }
-  function skip(d) {
-    if (isFinite(video.duration)) video.currentTime = Math.min(video.duration, Math.max(0, video.currentTime + d));
-  }
-  function sync() {
-    $('play').textContent = video.paused ? 'Play' : 'Pause';
-    $('bigPlay').hidden = !video.paused || !$('videoError').hidden;
-  }
-  function syncVolume() {
-    var silent = video.muted || video.volume === 0;
-    $('mute').textContent = silent ? 'Unmute' : 'Mute';
-    volume.value = silent ? 0 : video.volume;
-    fill(volume);
-  }
-  function setSpeed(s) {
-    video.defaultPlaybackRate = s;
-    video.playbackRate = s;
-    store.set('studio-speed', s);
-  }
-  function syncSpeed() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
-      b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === video.playbackRate));
+/* ---------- Library ---------- */
+var files = [], shown = [], request = 0;
+function api(url) {
+  return fetch(url, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' }).then(function (res) {
+    if (res.ok) return res.json().then(function (data) {
+      var next = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get('Link') || '');
+      return { data: data, next: next ? next[1] : null };
     });
-  }
-
-  $('play').onclick = toggle;
-  $('bigPlay').onclick = toggle;
-  video.onclick = toggle;
-  $('back').onclick = function () { skip(-10); };
-  $('fwd').onclick = function () { skip(10); };
-  $('mute').onclick = function () {
-    if (video.muted || video.volume === 0) { video.muted = false; if (video.volume === 0) video.volume = 1; }
-    else video.muted = true;
-  };
-  volume.oninput = function () { video.volume = Number(volume.value); video.muted = video.volume === 0; };
-  seek.oninput = function () {
-    if (isFinite(video.duration)) video.currentTime = seek.value / 1000 * video.duration;
-    fill(seek);
-  };
-  Array.prototype.forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
-    b.onclick = function () { setSpeed(Number(b.dataset.speed)); };
-  });
-
-  ['play', 'pause', 'ended'].forEach(function (ev) { video.addEventListener(ev, sync); });
-  video.addEventListener('volumechange', syncVolume);
-  video.addEventListener('ratechange', syncSpeed);
-  video.addEventListener('loadedmetadata', function () { $('duration').textContent = fmt(video.duration); });
-  video.addEventListener('timeupdate', function () {
-    $('current').textContent = fmt(video.currentTime);
-    if (video.duration) { seek.value = video.currentTime / video.duration * 1000; fill(seek); }
-    seek.setAttribute('aria-valuetext', fmt(video.currentTime));
-  });
-  video.addEventListener('waiting', function () { $('buffer').hidden = false; });
-  ['playing', 'canplay', 'pause'].forEach(function (ev) {
-    video.addEventListener(ev, function () { $('buffer').hidden = true; });
-  });
-  video.addEventListener('error', function () {
-    $('errorLink').hidden = false;
-    showError('This video could not be played. The file may be missing, private, or in a format or codec this browser does not support.');
-  });
-
-  var saved = Number(store.get('studio-speed'));
-  if ([0.5, 1, 1.25, 1.5, 2].indexOf(saved) > -1) setSpeed(saved);
-  syncSpeed(); syncVolume(); sync();
-
-  /* Picture-in-Picture: standard API, then Safari's */
-  var std = document.pictureInPictureEnabled;
-  var webkit = video.webkitSupportsPresentationMode && video.webkitSupportsPresentationMode('picture-in-picture');
-  if (!std && !webkit) { $('pip').disabled = true; $('pip').title = 'Picture-in-Picture is not supported in this browser'; }
-  $('pip').onclick = function () {
-    if (std) {
-      var p = document.pictureInPictureElement ? document.exitPictureInPicture() : video.requestPictureInPicture();
-      p.catch(function () { toast('Start the video first, then try PiP'); });
-    } else {
-      video.webkitSetPresentationMode(video.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
-    }
-  };
-
-  /* Full screen, with idle controls */
-  var idleTimer;
-  function wake() {
-    cinema.classList.remove('idle');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(function () { if (document.fullscreenElement && !video.paused) cinema.classList.add('idle'); }, 2800);
-  }
-  $('full').onclick = function () {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (cinema.requestFullscreen) cinema.requestFullscreen().catch(function () { toast('Full screen is unavailable'); });
-    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); /* iPhone */
-  };
-  document.addEventListener('fullscreenchange', function () {
-    $('full').textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
-    wake();
-  });
-  ['pointermove', 'pointerdown', 'keydown'].forEach(function (ev) { cinema.addEventListener(ev, wake); });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var tag = e.target.tagName, k = e.key.toLowerCase();
-    if ((tag === 'BUTTON' || tag === 'A') && (k === ' ' || k === 'enter')) return;
-    if (tag === 'INPUT' && k.indexOf('arrow') === 0) return;
-    var actions = {
-      ' ': toggle, k: toggle,
-      arrowleft: function () { skip(-5); },
-      arrowright: function () { skip(5); },
-      arrowup: function () { video.muted = false; video.volume = Math.min(1, video.volume + 0.05); },
-      arrowdown: function () { video.volume = Math.max(0, video.volume - 0.05); },
-      m: function () { $('mute').click(); },
-      f: function () { $('full').click(); },
-      p: function () { if (!$('pip').disabled) $('pip').click(); }
-    };
-    if (actions[k]) { e.preventDefault(); actions[k](); wake(); }
-  });
-
-  $('copyPage').onclick = function () { copy(playerLink(url.href), 'Play link copied'); };
+    var err = new Error('GitHub returned error ' + res.status + '.');
+    err.status = res.status;
+    if (res.status === 404) err.message = 'Repository not found. Check the name and that it is public.';
+    if (res.status === 403 || res.status === 429) err.message = 'GitHub request limit reached. Try again within an hour.';
+    throw err;
+  }, function () { throw new Error('Could not reach GitHub. Check your connection.'); });
 }
-
-/* ---------- Mode B: Studio ---------- */
-function initStudio() {
-  if (location.protocol === 'file:') $('localNotice').hidden = false;
-
-  /* Single link */
-  var link = '';
-  function closePreview() {
-    $('previewBox').hidden = true;
-    $('previewBox').textContent = '';
-    $('singlePreview').textContent = 'Preview';
-    $('singlePreview').setAttribute('aria-expanded', 'false');
-  }
-  $('singleForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var u = parseVideoUrl($('rawUrl').value);
-    closePreview();
-    if (!u) {
-      $('singleStatus').textContent = 'Enter a full URL that starts with https:// or http://';
-      $('singleResult').hidden = true;
-      return;
-    }
-    $('singleStatus').textContent = VIDEO_EXT.test(u.pathname) ? '' : 'Note: this URL does not end in .mp4, .webm, .mov or .mkv. Preview it before sharing.';
-    link = playerLink(u.href);
-    $('singleUrl').textContent = link;
-    $('singleResult').hidden = false;
-  });
-  $('rawUrl').addEventListener('input', function () {
-    $('singleResult').hidden = true;
-    $('singleStatus').textContent = '';
-    closePreview();
-  });
-  $('singleCopy').onclick = function () { copy(link, 'Link copied'); };
-  $('singlePreview').onclick = function () {
-    if (!$('previewBox').hidden) return closePreview();
-    var f = document.createElement('iframe');
-    f.src = link;
-    f.title = 'Video preview';
-    f.allow = 'fullscreen; picture-in-picture';
-    f.allowFullscreen = true;
-    /* Fit the frame to the player at any width (needs http/https; otherwise the CSS height applies) */
-    f.onload = function () {
-      try {
-        var wrap = f.contentDocument.querySelector('.stage-wrap');
-        new ResizeObserver(function () {
-          if (wrap.offsetHeight) f.style.height = (wrap.offsetHeight + 16) + 'px';
-        }).observe(wrap);
-      } catch (err) {}
-    };
-    $('previewBox').appendChild(f);
-    $('previewBox').hidden = false;
-    this.textContent = 'Close Preview';
-    this.setAttribute('aria-expanded', 'true');
-  };
-
-  /* Library */
-  var API = 'https://api.github.com/repos/' + REPO;
-  var assets = [], shown = [];
-
-  function api(url) {
-    return fetch(url, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' }).then(function (res) {
-      if (res.ok) return res.json().then(function (data) {
-        var next = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get('Link') || '');
-        return { data: data, next: next ? next[1] : null };
-      });
-      var message = 'GitHub returned error ' + res.status + '. Try again shortly.';
-      if (res.status === 404) message = REPO + ' was not found. Check that the repository is public.';
-      if (res.status === 403 || res.status === 429) {
-        var reset = Number(res.headers.get('X-RateLimit-Reset'));
-        message = 'GitHub rate limit reached. Try again ' +
-          (reset ? 'after ' + new Date(reset * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'later') + '.';
-      }
-      throw new Error(message);
-    }, function () { throw new Error('Could not reach GitHub. Check your connection.'); });
-  }
-  function allPages(url) {
-    var out = [];
-    return (function page(next, n) {
-      return api(next).then(function (r) {
-        out = out.concat(r.data);
-        return r.next && n < 10 ? page(r.next, n + 1) : out;
-      });
-    })(url, 1);
-  }
-  function size(bytes) {
-    var units = ['B', 'KB', 'MB', 'GB'], i = 0;
-    while (bytes >= 1024 && i < units.length - 1) { bytes /= 1024; i++; }
-    return (i ? bytes.toFixed(1) : bytes) + ' ' + units[i];
-  }
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-  function render() {
-    var q = $('search').value.trim().toLowerCase();
-    shown = assets.filter(function (a) { return a.name.toLowerCase().indexOf(q) > -1; });
-    var list = $('list'), frag = document.createDocumentFragment();
-    list.textContent = '';
-    shown.forEach(function (a, i) {
-      var li = el('li', 'item'), actions = el('div', 'actions');
-      var copyBtn = el('button', '', 'Copy Play Link');
-      var open = el('a', 'btn', 'Open');
-      copyBtn.type = 'button';
-      copyBtn.onclick = function () { copy(playerLink(a.browser_download_url), 'Play link copied'); };
-      open.href = playerLink(a.browser_download_url);
-      open.target = '_blank';
-      open.rel = 'noopener';
-      actions.append(copyBtn, open);
-      li.append(el('span', 'num', (i < 9 ? '0' : '') + (i + 1)), el('span', 'name', a.name), el('span', 'size', size(a.size)), actions);
-      frag.appendChild(li);
+function allPages(url) {
+  var out = [];
+  return (function page(next, n) {
+    return api(next).then(function (r) {
+      out = out.concat(r.data);
+      return r.next && n < 10 ? page(r.next, n + 1) : out;
     });
-    if (!shown.length) frag.appendChild(el('li', 'empty', assets.length ? 'No file names match your search.' : 'No videos yet. Add them to a release on GitHub, then press Refresh.'));
-    list.appendChild(frag);
-    list.hidden = false;
-    var total = shown.reduce(function (sum, a) { return sum + a.size; }, 0);
-    $('count').textContent = shown.length + (q ? ' of ' + assets.length : '') + (assets.length === 1 ? ' video' : ' videos') + ', ' + size(total);
-    $('copyAll').textContent = q ? 'Copy ' + shown.length + ' Matching' : 'Copy All Links';
-    $('copyAll').disabled = !shown.length;
-  }
-  function load() {
-    $('refresh').disabled = true;
-    $('repoStatus').textContent = '';
-    $('count').textContent = 'Loading videos';
-    allPages(API + '/releases?per_page=100').then(function (releases) {
-      return Promise.all(releases.filter(function (r) { return !r.draft; }).map(function (r) {
-        /* Large releases are paged separately so no file is missed */
-        return r.assets.length < 30 ? r.assets : allPages(API + '/releases/' + r.id + '/assets?per_page=100');
-      }));
-    }).then(function (groups) {
-      assets = [].concat.apply([], groups)
-        .filter(function (a) { return a.state === 'uploaded' && VIDEO_EXT.test(a.name); })
-        .sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
-      render();
-    }).catch(function (err) {
-      $('count').textContent = '';
-      $('repoStatus').textContent = err.message + ' Press Refresh to retry.';
-      $('repoStatus').classList.add('error');
-    }).then(function () { $('refresh').disabled = false; });
-  }
-  $('search').addEventListener('input', function () { if (!$('list').hidden) render(); });
-  $('refresh').onclick = load;
-  $('copyAll').onclick = function () {
-    copy(shown.map(function (a) { return playerLink(a.browser_download_url); }).join('\n'),
-      shown.length + (shown.length === 1 ? ' link copied' : ' links copied'));
-  };
+  })(url, 1);
+}
+function releaseFiles(r) {
+  var base = 'https://api.github.com/repos/' + r;
+  return allPages(base + '/releases?per_page=100').then(function (releases) {
+    return Promise.all(releases.filter(function (x) { return !x.draft; }).map(function (x) {
+      return x.assets.length < 30 ? x.assets : allPages(base + '/releases/' + x.id + '/assets?per_page=100');
+    }));
+  }).then(function (groups) {
+    return [].concat.apply([], groups).filter(function (a) { return a.state === 'uploaded' && VIDEO.test(a.name); })
+      .map(function (a) { return { name: a.name, size: a.size, url: a.browser_download_url, kind: 'Release' }; });
+  });
+}
+function repoFiles(r) {
+  return api('https://api.github.com/repos/' + r + '/git/trees/HEAD?recursive=1').then(function (res) {
+    return res.data.tree.filter(function (f) { return f.type === 'blob' && VIDEO.test(f.path); }).map(function (f) {
+      /* Files under 1 KB are Git LFS pointers, which Pages cannot play */
+      return f.size < 1024 ? null : { name: f.path, size: f.size, url: pagesUrl(r, f.path), kind: 'Pages' };
+    }).filter(Boolean);
+  }, function (err) { if (err.status === 409) return []; throw err; });
+}
+function size(b) {
+  var u = ['B', 'KB', 'MB', 'GB'], i = 0;
+  while (b >= 1024 && i < 3) { b /= 1024; i++; }
+  return (i ? b.toFixed(1) : b) + ' ' + u[i];
+}
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function render() {
+  var q = $('search').value.trim().toLowerCase();
+  shown = files.filter(function (f) { return f.name.toLowerCase().indexOf(q) > -1; });
+  $('list').textContent = '';
+  shown.forEach(function (f, i) {
+    var li = el('li', 'item'), name = el('span', 'name', f.name), actions = el('div', 'actions');
+    var button = el('button', '', /\.mp4$/i.test(f.name) ? 'Copy Direct .mp4' : 'Copy Direct Link');
+    name.appendChild(el('span', 'kind', f.kind));
+    button.type = 'button';
+    button.onclick = function () { copy(f.url, 'Direct link copied'); };
+    var test = el('button', '', 'Test');
+    test.type = 'button';
+    test.onclick = function () {
+      $('raw').value = f.url;
+      $('convert').requestSubmit ? $('convert').requestSubmit() : $('convert').onsubmit(new Event('submit'));
+      if (!$('result').hidden) { $('preview').click(); $('result').scrollIntoView({ behavior: 'smooth' }); }
+    };
+    actions.append(button, test);
+    li.append(el('span', 'num', (i < 9 ? '0' : '') + (i + 1)), name, el('span', 'size', size(f.size)), actions);
+    $('list').appendChild(li);
+  });
+  if (!shown.length) $('list').appendChild(el('li', 'empty', files.length ? 'No file names match your search.' : 'No .mp4, .webm or .mov files found.'));
+  $('list').hidden = false;
+  $('count').textContent = shown.length + (q ? ' of ' + files.length : '') + (files.length === 1 ? ' video' : ' videos');
+  $('copyAll').textContent = q ? 'Copy ' + shown.length + ' Matching' : 'Copy All Links';
+  $('copyAll').disabled = !shown.length;
+}
+function load() {
+  var mine = ++request, r = repo, errors = [];
+  files = []; shown = [];
+  $('list').hidden = true;
+  $('copyAll').disabled = true;
+  $('listError').textContent = '';
+  $('count').textContent = 'Loading videos';
+  function safe(job) { return job.catch(function (e) { errors.push(e.message); return null; }); }
+  Promise.all([safe(repoFiles(r)), safe(releaseFiles(r))]).then(function (got) {
+    if (mine !== request) return;
+    $('listError').textContent = errors.filter(function (m, i) { return errors.indexOf(m) === i; }).join(' ');
+    if (!got[0] && !got[1]) { $('count').textContent = ''; return; }
+    files = (got[0] || []).concat(got[1] || []).sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+    render();
+  });
+}
+$('repoForm').onsubmit = function (e) {
+  e.preventDefault();
+  var r = parseRepo($('repo').value);
+  if (!r) { $('listError').textContent = 'Enter the repository as owner/repo.'; return; }
+  repo = r;
+  $('repo').value = r;
+  store.set('direct-repo', r);
+  reset();
   load();
-}
-
-var params = new URLSearchParams(location.search);
-if (params.has('v')) initPlayer(params.get('v'));
-else initStudio();
+};
+$('search').oninput = function () { if (!$('list').hidden) render(); };
+$('copyAll').onclick = function () {
+  copy(shown.map(function (f) { return f.url; }).join('\n'), shown.length + (shown.length === 1 ? ' link copied' : ' links copied'));
+};
+load();
 })();
 </script>
 </body>
